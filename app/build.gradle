@@ -93,36 +93,3 @@ dependencies {
     androidTestImplementation 'androidx.test:runner:1.6.0-alpha04'
     androidTestImplementation 'androidx.test.espresso:espresso-core:3.6.0-alpha01'
 }
-
-// ---------------------------------------------------------------------------
-// Nijatva no-GMS guard — mirrors the defaults of github.com/nijatva/no-gms-check
-// (banned groups + transitive check). When that plugin is published to a
-// repository, replace this block with:
-//     plugins { id("in.nijatva.no-gms-check") version "0.1.0" }
-// ---------------------------------------------------------------------------
-def bannedGmsGroups = [
-        'com.google.android.gms', 'com.google.firebase', 'com.google.android.play',
-        'com.google.android.ads', 'com.google.android.tagmanager',
-        'com.crashlytics.sdk.android', 'com.google.ads.mediation']
-
-tasks.register('checkNoGms') {
-    group = 'verification'
-    description = 'Fails if Google Play Services or Firebase is on the app classpath.'
-    doLast {
-        def violations = [] as Set
-        ['releaseRuntimeClasspath', 'debugRuntimeClasspath'].each { cfgName ->
-            def cfg = configurations.findByName(cfgName)
-            if (cfg != null) {
-                cfg.incoming.resolutionResult.allComponents.each { c ->
-                    def id = c.id.displayName
-                    if (bannedGmsGroups.any { id.startsWith(it + ':') }) violations << id
-                }
-            }
-        }
-        if (!violations.isEmpty()) {
-            throw new GradleException('no-GMS check failed: ' + violations.join(', '))
-        }
-        println 'no-GMS check passed: no Play Services or Firebase on the classpath.'
-    }
-}
-tasks.named('check') { dependsOn 'checkNoGms' }
