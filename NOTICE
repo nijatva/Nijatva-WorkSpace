@@ -1,0 +1,25 @@
+Nijatva WorkSpace
+Copyright (C) 2026 Nijatva
+
+This program is free software: you can redistribute it and/or modify it under the terms of the
+GNU General Public License as published by the Free Software Foundation, either version 3 of the
+License, or (at your option) any later version. See LICENSE for the full text.
+
+---
+
+Third-party code included in this repository
+--------------------------------------------
+
+libs/SetupWizardLibrary/
+    From the Android Open Source Project (AOSP). The upstream OWNERS file and Android.bp are
+    kept in place, which is how the origin can be checked.
+    Licensed under the Apache License, Version 2.0.
+    The full text is at libs/SetupWizardLibrary/library/LICENSE.
+
+    Apache-2.0 code may be included in a GPL-3.0 project: the Apache licence is compatible in
+    that direction. The Apache terms that still apply to this code are attribution (this file),
+    a copy of the licence (kept in the folder above), and a note that it has been modified
+    where it has been.
+
+If you believe something here is attributed wrongly or not at all, open an issue and it will be
+corrected.
